@@ -1,7 +1,7 @@
 # Skills compartilhadas — brd-institucional
 
 Biblioteca: [techtogs-utilities](https://github.com/vinnitog/techtogs-utilities).
-Manifesto: `.techtogs-utilities.json`. Perfis: core, planning, frontend, javascript, react, privacy, infra.
+Manifesto: `.techtogs-utilities.json`. Perfis: core, planning, frontend, javascript, react, privacy, infra, reverse-engineering.
 
 As pastas de descoberta `.agents/skills` e `.claude/skills` apontam para uma unica
 copia compartilhada. `.claude/agents` disponibiliza os cinco perfis de agentes;
@@ -17,7 +17,8 @@ manifesto; para versoes diferentes entre consumidores, use clones separados e
 `TECHTOGS_UTILITIES_PATH`. Nao atualize o checkout compartilhado silenciosamente.
 
 ```powershell
-git -c core.autocrlf=false clone --no-checkout git@github.com:vinnitog/techtogs-utilities.git ../techtogs-utilities-bd46a3d293ae
+git -c core.autocrlf=false clone --no-checkout git@github.com:vinnitog/techtogs-utilities.git ../techtogs-utilities-e7983c12b29f
+git -C ../techtogs-utilities-e7983c12b29f -c core.autocrlf=false checkout --detach e7983c12b29f5a72f170fb1e75962b48ec2b3b7c
 # Na raiz deste projeto:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/bootstrap-utilities.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/bootstrap-utilities.ps1 -Action verify
@@ -53,9 +54,43 @@ usando os backups privados da biblioteca. Nao remove documentos novos nem sobres
 mudancas posteriores do usuario. Em um clone novo, use o historico Git para restaurar
 a versao vendorizada. Backups locais nao sao enviados ao GitHub.
 
-## Atualizacao central — 2026-10-09
+## REA compartilhada — 2026-11-28
 
-Pin ativo: `bd46a3d293aec0c85bdc5a1be6b1a2c6477438a7`. A divergencia de senior-dev foi corrigida nesta versao; notas anteriores sobre o bloqueio do checkout antigo sao historicas. O checkout antigo e suas edicoes locais permanecem preservados.
+Pin atual: `e7983c12b29f5a72f170fb1e75962b48ec2b3b7c`. O perfil `reverse-engineering`
+disponibiliza `reverse-engineer-anything` v42, alinhada a `rea-agents` 6.7.0.
+Os bindings novos usam somente `.agents/skills` e `.claude/skills`, preservando as raizes
+de descoberta, perfis anteriores, hashes e regras particulares deste projeto.
+
+A skill orienta analise de artefatos e evidencias de runtime quando pertinentes;
+a analise normal do codigo-fonte continua usando as ferramentas usuais.
+A inclusao da skill nao instala engines/CLI nem registra MCP. Nao altera
+configuracoes globais nem executa alvos. Esses recursos exigem configuracao
+separada e as autorizacoes aplicaveis.
+A origem, a licenca e os limites estao em `docs/REA.md` da biblioteca.
+
+O bootstrap deriva a pasta `techtogs-utilities-e7983c12b29f` do manifesto.
+Use um checkout separado dessa versao; nao mova o checkout usado pelos demais
+projetos. Em outra maquina, clone a biblioteca privada e confira o pin antes
+de instalar:
+
+```powershell
+git -c core.autocrlf=false clone --no-checkout git@github.com:vinnitog/techtogs-utilities.git ../techtogs-utilities-e7983c12b29f
+git -C ../techtogs-utilities-e7983c12b29f -c core.autocrlf=false checkout --detach e7983c12b29f5a72f170fb1e75962b48ec2b3b7c
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/bootstrap-utilities.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/bootstrap-utilities.ps1 -Action verify
+```
+
+Para instalar em um workspace com outra versao ja ativa, reverta a instalacao
+anterior com a biblioteca que a criou e instale a nova versao explicitamente.
+Preserve customizacoes: divergencias devem bloquear a operacao, sem atualizar
+hashes para contornar o erro. Os checkouts de trabalho anteriores deste lote
+permanecem preservados; esta proposta foi validada em checkouts separados.
+
+## Historico: atualizacao central — 2026-10-09
+
+Esta secao registra a migracao anterior. Para o setup atual, siga a secao REA acima.
+
+Pin daquela etapa: `bd46a3d293aec0c85bdc5a1be6b1a2c6477438a7`. A divergencia de senior-dev foi corrigida nesta versao; notas anteriores sobre o bloqueio do checkout antigo sao historicas. O checkout antigo e suas edicoes locais permanecem preservados.
 
 O bootstrap procura por padrao `../techtogs-utilities-bd46a3d293ae`, verificando o pin completo e os hashes. `-UtilitiesPath` e `TECHTOGS_UTILITIES_PATH` continuam aceitos; use a versao fixada. Em outra maquina:
 
