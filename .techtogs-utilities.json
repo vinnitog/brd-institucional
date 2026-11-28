@@ -9,7 +9,8 @@
     "javascript",
     "react",
     "privacy",
-    "infra"
+    "infra",
+    "reverse-engineering"
   ],
   "skills": {
     "accessibility-compliance": {
@@ -255,6 +256,10 @@
     "writing-for-agents": {
       "path": "skills/writing-for-agents",
       "sha256": "9d87367a3004faa68ca965274dbd168f2531deb47279ecf086e13eee18ba8278"
+    },
+    "reverse-engineer-anything": {
+      "path": "skills/reverse-engineer-anything",
+      "sha256": "492f8602710db8371df1af241d00c6b1b24972e7e095abe34b457a2d9d0225dd"
     }
   },
   "bindings": {
@@ -779,11 +784,19 @@
     ".claude/agents": {
       "path": "agents",
       "sha256": "c3d1dfa014f487ef23f37d92af99b6704d416de2936ca8961b9d12b788530288"
+    },
+    ".agents/skills/reverse-engineer-anything": {
+      "path": "skills/reverse-engineer-anything",
+      "sha256": "492f8602710db8371df1af241d00c6b1b24972e7e095abe34b457a2d9d0225dd"
+    },
+    ".claude/skills/reverse-engineer-anything": {
+      "path": "skills/reverse-engineer-anything",
+      "sha256": "492f8602710db8371df1af241d00c6b1b24972e7e095abe34b457a2d9d0225dd"
     }
   },
   "projectRules": [],
   "retired": [],
   "retiredHashes": {},
   "retiredRules": {},
-  "libraryCommit": "bd46a3d293aec0c85bdc5a1be6b1a2c6477438a7"
+  "libraryCommit": "e7983c12b29f5a72f170fb1e75962b48ec2b3b7c"
 }
